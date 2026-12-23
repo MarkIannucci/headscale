@@ -5,6 +5,8 @@ on:
   push:
     tags:
       - "*" # triggers only if push new tag version
+    branches:
+      - attest-releases-fork-test
   workflow_dispatch:
 
 defaults:
@@ -44,6 +46,11 @@ jobs:
         run: nix shell --impure --expr '(import ./.tack { }).nixpkgs.legacyPackages.${builtins.currentSystem}.gh-actions-lock' --command gh-actions-lock --no-interactive --verify
         env:
           GH_TOKEN: ${{ github.token }}
+
+      # goreleaser needs a tag. Exists in this runner only.
+      - name: Tag a branch build
+        if: github.ref_type == 'branch'
+        run: git tag v0.0.0-alpha.1
 
       - name: Run goreleaser
         run: goreleaser release --clean
