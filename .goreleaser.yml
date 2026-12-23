@@ -2,7 +2,6 @@
 version: 2
 before:
   hooks:
-    - bash tools/release-check.sh tag "{{ .Tag }}" "{{ .IsSnapshot }}"
     - go mod vendor
     - bash tools/release-generate.sh
 
@@ -106,17 +105,16 @@ nfpms:
 kos:
   - id: ghcr
     repositories:
-      - ghcr.io/juanfont/headscale
-      - headscale/headscale
+      - ghcr.io/markiannucci/headscale
 
     # bare tells KO to only use the repository
     # for tagging and naming the container.
     bare: true
     base_image: gcr.io/distroless/base-debian13
     labels:
-      org.opencontainers.image.source: https://github.com/juanfont/headscale
+      org.opencontainers.image.source: https://github.com/MarkIannucci/headscale
     annotations:
-      org.opencontainers.image.source: https://github.com/juanfont/headscale
+      org.opencontainers.image.source: https://github.com/MarkIannucci/headscale
     build: headscale
     main: ./cmd/headscale
     env:
@@ -141,15 +139,14 @@ kos:
 
   - id: ghcr-debug
     repositories:
-      - ghcr.io/juanfont/headscale
-      - headscale/headscale
+      - ghcr.io/markiannucci/headscale
 
     bare: true
     base_image: gcr.io/distroless/base-debian13:debug
     labels:
-      org.opencontainers.image.source: https://github.com/juanfont/headscale
+      org.opencontainers.image.source: https://github.com/MarkIannucci/headscale
     annotations:
-      org.opencontainers.image.source: https://github.com/juanfont/headscale
+      org.opencontainers.image.source: https://github.com/MarkIannucci/headscale
     build: headscale
     main: ./cmd/headscale
     env:
